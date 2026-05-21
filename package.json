@@ -1,0 +1,19 @@
+{
+  "name": "external-screen",
+  "version": "1.0.0",
+  "description": "External screen React application for KaiOS flip phone",
+  "scripts": {
+    "build": "vite build --mode development",
+    "build:prod": "vite build --mode production",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "core-js": "^3.38.1",
+    "regenerator-runtime": "^0.14.1",
+    "solid-js": "^1.9.13"
+  },
+  "devDependencies": {
+    "vite": "^7.1.12",
+    "vite-plugin-solid": "^2.11.9"
+  }
+}

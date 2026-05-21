@@ -1,0 +1,15 @@
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "targets": {
+          "firefox": "48"
+        },
+        "useBuiltIns": "entry",
+        "corejs": 3
+      }
+    ],
+    "babel-preset-solid"
+  ]
+}
