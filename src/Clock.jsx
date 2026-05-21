@@ -1,10 +1,10 @@
-import { createSignal, onCleanup, onMount } from 'solid-js';
+import { createSignal, For, onCleanup, onMount } from "solid-js";
 
 export default function Clock(props) {
-  const [ampm, setAmpm] = createSignal('am');
-  const [time, setTime] = createSignal(['1', '0', '0', '0']);
+  const [ampm, setAmpm] = createSignal("am");
+  const [time, setTime] = createSignal(["1", "0", "0", "0"]);
 
-  let dateText = '';
+  let dateText = "";
   let timer = null;
 
   const refresh = () => {
@@ -17,13 +17,13 @@ export default function Clock(props) {
       const dtf = new navigator.mozL10n.DateTimeFormat();
       const is12h = window.navigator.mozHour12;
 
-      const nextAmpm = is12h ? dtf.localeFormat(now, '%p') : '';
-      const timeFormat = is12h ? '%I%M' : '%H%M';
-      const timeStr = ('0' + dtf.localeFormat(now, timeFormat)).slice(-4);
-      const timeDigits = timeStr.split('');
+      const nextAmpm = is12h ? dtf.localeFormat(now, "%p") : "";
+      const timeFormat = is12h ? "%I%M" : "%H%M";
+      const timeStr = ("0" + dtf.localeFormat(now, timeFormat)).slice(-4);
+      const timeDigits = timeStr.split("");
 
-      const isZh = navigator.language.startsWith('zh');
-      const dateFormat = isZh ? '%-m月%e日 %a' : '%a, %b %e';
+      const isZh = navigator.language.startsWith("zh");
+      const dateFormat = isZh ? "%-m月%e日 %a" : "%a, %b %e";
       const nextDateText = dtf.localeFormat(now, dateFormat);
 
       setAmpm(nextAmpm);
@@ -56,43 +56,49 @@ export default function Clock(props) {
   };
 
   const handleEvent = (evt) => {
-    if (evt.type === 'screenchange' || evt.type === 'moztimechange' || evt.type === 'timeformatchange') {
+    if (
+      evt.type === "screenchange" ||
+      evt.type === "moztimechange" ||
+      evt.type === "timeformatchange"
+    ) {
       refresh();
     }
   };
 
-  const renderBoxes = () => {
-    const boxes = [];
-    const values = time();
-    for (let i = 0; i < values.length; i++) {
-      if (i === 2) {
-        boxes.push(<div class="clock-colon left2right" />);
-      }
-      boxes.push(
-        <div class={'clock-icon-box bold box' + i} data-icon={'numeric_' + values[i] + '_bold'} />
-      );
-    }
-    return boxes;
-  };
-
   onMount(() => {
     start();
-    window.addEventListener('screenchange', handleEvent);
-    window.addEventListener('moztimechange', handleEvent);
-    window.addEventListener('timeformatchange', handleEvent);
+    window.addEventListener("screenchange", handleEvent);
+    window.addEventListener("moztimechange", handleEvent);
+    window.addEventListener("timeformatchange", handleEvent);
   });
 
   onCleanup(() => {
     stop();
-    window.removeEventListener('screenchange', handleEvent);
-    window.removeEventListener('moztimechange', handleEvent);
-    window.removeEventListener('timeformatchange', handleEvent);
+    window.removeEventListener("screenchange", handleEvent);
+    window.removeEventListener("moztimechange", handleEvent);
+    window.removeEventListener("timeformatchange", handleEvent);
   });
 
   return (
     <div id="default-screen-time-container">
-      <div id="default-screen-ampm" class="screen-text">{ampm()}</div>
-      <div id="default-screen-time" class="clock-dir">{renderBoxes()}</div>
+      <div id="default-screen-ampm" class="screen-text">
+        {ampm()}
+      </div>
+      <div id="default-screen-time" class="clock-dir">
+        <For each={time()}>
+          {(value, i) => (
+            <Show
+              when={i() !== 2}
+              fallback={<div class="clock-colon left2right" />}
+            >
+              <div
+                class={"clock-icon-box bold box" + i()}
+                data-icon={"numeric_" + value + "_bold"}
+              />
+            </Show>
+          )}
+        </For>
+      </div>
     </div>
   );
 }

@@ -4,10 +4,10 @@ export default function StatusBar() {
   const [carrier, setCarrier] = createSignal('');
   const [level, setLevel] = createSignal(10);
   const [charging, setCharging] = createSignal(false);
+  const [audioPlaying, setAudioPlaying] = createSignal(false);
 
   let battery;
   let mobileConnection;
-  let audioPlayEl;
 
   const updateBatteryInfo = () => {
     if (!battery) {
@@ -40,13 +40,13 @@ export default function StatusBar() {
   };
 
   const onAudioChange = (evt) => {
-    if (!evt || !evt.detail || !audioPlayEl) {
+    if (!evt || !evt.detail) {
       return;
     }
     if (evt.detail.active) {
-      audioPlayEl.classList.remove('hidden');
+      setAudioPlaying(true);
     } else {
-      audioPlayEl.classList.add('hidden');
+      setAudioPlaying(false);
     }
   };
 
@@ -107,7 +107,7 @@ export default function StatusBar() {
   return (
     <div id="remote-statusbar">
       <div id="carrier-info">{carrier()}</div>
-      <div id="audio-play" class="hidden" ref={(el) => { audioPlayEl = el; }}>
+      <div id="audio-play" class={audioPlaying() ? '' : 'hidden'}>
         <span data-icon="play"></span>
       </div>
       <div id="battery-info" class="sb-icon sb-icon-battery">

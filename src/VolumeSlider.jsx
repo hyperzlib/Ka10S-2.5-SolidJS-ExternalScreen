@@ -1,9 +1,9 @@
-import { createEffect } from 'solid-js';
+import { createEffect, createMemo } from 'solid-js';
 
 export default function VolumeSlider(props) {
   let slider;
 
-  const clampedValue = () => {
+  const clampedValue = createMemo(() => {
     let v = props.value;
     if (v > props.max) {
       v = props.max;
@@ -12,7 +12,7 @@ export default function VolumeSlider(props) {
       v = 0;
     }
     return v;
-  };
+  });
 
   createEffect(() => {
     const max = props.max;

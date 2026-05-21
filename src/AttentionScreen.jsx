@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup, onMount } from 'solid-js';
+import { createEffect, createSignal, For, onCleanup, onMount } from 'solid-js';
 import Notification from './Notification';
 import VolumeSlider from './VolumeSlider';
 
@@ -289,14 +289,6 @@ export default function AttentionScreen(props) {
     }
   });
 
-  const notificationList = () => Object.keys(TYPE).map((key) => (
-    <Notification
-      type={TYPE[key]}
-      show={show() && type() === TYPE[key]}
-      primary={primary()}
-    />
-  ));
-
   return (
     <div>
       <Notification
@@ -304,7 +296,15 @@ export default function AttentionScreen(props) {
         show={incall() === TYPE.ICE_CALL || incall() === TYPE.IN_CALL}
         primary={incallText}
       />
-      {notificationList()}
+      <For each={Object.keys(TYPE)}>
+        {(key) =>
+          <Notification
+            type={TYPE[key]}
+            show={show() && type() === TYPE[key]}
+            primary={primary()}
+          />
+        }
+      </For>
       <VolumeSlider
         show={show() && type() === 'volume'}
         value={value()}
