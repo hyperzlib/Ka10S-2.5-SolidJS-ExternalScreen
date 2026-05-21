@@ -87,15 +87,15 @@ export default function Clock(props) {
       <div id="default-screen-time" class="clock-dir">
         <For each={time()}>
           {(value, i) => (
-            <Show
-              when={i() !== 2}
-              fallback={<div class="clock-colon left2right" />}
-            >
+            <>
+              <Show when={i() === 2}>
+                <div class="clock-colon left2right" />
+              </Show>
               <div
                 class={"clock-icon-box bold box" + i()}
                 data-icon={"numeric_" + value + "_bold"}
               />
-            </Show>
+            </>
           )}
         </For>
       </div>
